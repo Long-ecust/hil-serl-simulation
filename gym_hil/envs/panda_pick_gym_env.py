@@ -157,14 +157,32 @@ class PandaPickCubeGymEnv(FrankaGymEnv):
 
         # Assemble observation respecting the newly defined observation_space
         block_pos = self._data.sensor("block_pos").data.astype(np.float32)
-
+        
+        
+        #251109czl
+        # if self.image_obs:
+            # Image observations
+            # front_view, wrist_view = self.render()
+            # observation = {
+            #     "pixels": {"front": front_view, "wrist": wrist_view},
+            #     "agent_pos": robot_state,
+            # }
         if self.image_obs:
             # Image observations
             front_view, wrist_view = self.render()
+
+            # --- 修正 RGBA → RGB ---
+            if front_view.shape[-1] == 4:
+                front_view = front_view[..., :3]
+            if wrist_view.shape[-1] == 4:
+                wrist_view = wrist_view[..., :3]
+            # -----------------------
+
             observation = {
                 "pixels": {"front": front_view, "wrist": wrist_view},
                 "agent_pos": robot_state,
             }
+
         else:
             # State-only observations
             observation = {

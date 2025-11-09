@@ -1,0 +1,406 @@
+_wandb:
+    value:
+        cli_version: 0.21.4
+        e:
+            h2b8pukftp047ho6hbquxb9tom0lr5bi:
+                args:
+                    - --config_path
+                    - train.json
+                cpu_count: 16
+                cpu_count_logical: 24
+                cudaVersion: "12.4"
+                disk:
+                    /:
+                        total: "596547035136"
+                        used: "210529718272"
+                executable: /home/kplnb049/anaconda3/envs/gym_hil/bin/python
+                git:
+                    commit: 9244de53edde2b104faa8a10d0e665d3b226b485
+                    remote: https://github.com/HuggingFace/gym-hil.git
+                gpu: NVIDIA GeForce RTX 4060 Laptop GPU
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Ada
+                      cudaCores: 3072
+                      memoryTotal: "8585740288"
+                      name: NVIDIA GeForce RTX 4060 Laptop GPU
+                      uuid: GPU-0896089f-da33-6162-49aa-d13c9901fe39
+                host: kplnb049-Legion-Y7000P-IRX9
+                memory:
+                    total: "16529420288"
+                os: Linux-6.8.0-87-generic-x86_64-with-glibc2.35
+                program: -m lerobot.rl.learner
+                python: CPython 3.10.12
+                root: outputs/train/2025-11-09/11-40-46_franka_sim_sac
+                startedAt: "2025-11-09T03:40:47.132558Z"
+                writerId: h2b8pukftp047ho6hbquxb9tom0lr5bi
+        m: []
+        python_version: 3.10.12
+        t:
+            "1":
+                - 1
+                - 11
+                - 41
+                - 49
+                - 51
+                - 71
+                - 83
+                - 105
+            "2":
+                - 1
+                - 11
+                - 41
+                - 49
+                - 51
+                - 71
+                - 83
+                - 105
+            "3":
+                - 13
+                - 15
+                - 16
+            "4": 3.10.12
+            "5": 0.21.4
+            "6": 4.57.1
+            "10":
+                - 21
+            "12": 0.21.4
+            "13": linux-x86_64
+batch_size:
+    value: 64
+checkpoint_path:
+    value: null
+dataset:
+    value:
+        episodes: null
+        image_transforms:
+            enable: false
+            max_num_transforms: 3
+            random_order: false
+            tfs:
+                affine:
+                    kwargs:
+                        degrees:
+                            - -5
+                            - 5
+                        translate:
+                            - 0.05
+                            - 0.05
+                    type: RandomAffine
+                    weight: 1
+                brightness:
+                    kwargs:
+                        brightness:
+                            - 0.8
+                            - 1.2
+                    type: ColorJitter
+                    weight: 1
+                contrast:
+                    kwargs:
+                        contrast:
+                            - 0.8
+                            - 1.2
+                    type: ColorJitter
+                    weight: 1
+                hue:
+                    kwargs:
+                        hue:
+                            - -0.05
+                            - 0.05
+                    type: ColorJitter
+                    weight: 1
+                saturation:
+                    kwargs:
+                        saturation:
+                            - 0.5
+                            - 1.5
+                    type: ColorJitter
+                    weight: 1
+                sharpness:
+                    kwargs:
+                        sharpness:
+                            - 0.5
+                            - 1.5
+                    type: SharpnessJitter
+                    weight: 1
+        repo_id: Beyond1231/franka_sim_pick_lift_8
+        revision: v_fix_meta3
+        root: null
+        streaming: false
+        use_imagenet_stats: false
+        video_backend: torchcodec
+env:
+    value:
+        disable_env_checker: true
+        features:
+            action:
+                shape:
+                    - 4
+                type: ACTION
+            observation.images.front:
+                shape:
+                    - 3
+                    - 84
+                    - 84
+                type: VISUAL
+            observation.images.wrist:
+                shape:
+                    - 3
+                    - 84
+                    - 84
+                type: VISUAL
+            observation.state:
+                shape:
+                    - 18
+                type: STATE
+        features_map:
+            action: action
+            observation.images.front: observation.images.front
+            observation.images.wrist: observation.images.wrist
+            observation.state: observation.state
+        fps: 15
+        max_parallel_tasks: 1
+        name: gym_hil
+        processor:
+            control_mode: gamepad
+            gripper:
+                gripper_penalty: -0.02
+                use_gripper: true
+            image_preprocessing: null
+            inverse_kinematics: null
+            max_gripper_pos: 100
+            observation: null
+            reset:
+                control_time_s: 15
+                fixed_reset_joint_positions:
+                    - 0
+                    - 0.195
+                    - 0
+                    - -2.43
+                    - 0
+                    - 2.62
+                    - 0.785
+                reset_time_s: 2
+                terminate_on_success: true
+            reward_classifier: null
+        robot: null
+        task: PandaPickCubeGamepad-v0
+        teleop: null
+        type: gym_manipulator
+eval:
+    value:
+        batch_size: 50
+        n_episodes: 50
+        use_async_envs: false
+eval_freq:
+    value: 2000
+job_name:
+    value: franka_sim_sac
+log_freq:
+    value: 1
+num_workers:
+    value: 4
+optimizer:
+    value:
+        grad_clip_norm: 10
+        lr: 0.001
+        optimizer_groups:
+            actor:
+                lr: 0.0003
+            critic:
+                lr: 0.0003
+            temperature:
+                lr: 0.0003
+        type: multi_adam
+        weight_decay: 0
+output_dir:
+    value: outputs/train/2025-11-09/11-40-46_franka_sim_sac
+policy:
+    value:
+        actor_learner_config:
+            learner_host: 127.0.0.1
+            learner_port: 50051
+            policy_parameters_push_frequency: 4
+            queue_get_timeout: 2
+        actor_lr: 0.0003
+        actor_network_kwargs:
+            activate_final: true
+            hidden_dims:
+                - 256
+                - 256
+        async_prefetch: false
+        concurrency:
+            actor: threads
+            learner: threads
+        critic_lr: 0.0003
+        critic_network_kwargs:
+            activate_final: true
+            final_activation: null
+            hidden_dims:
+                - 256
+                - 256
+        critic_target_update_weight: 0.005
+        dataset_stats:
+            action:
+                max:
+                    - 0.025
+                    - 0.025
+                    - 0.025
+                    - 2
+                min:
+                    - -0.025
+                    - -0.025
+                    - -0.025
+                    - 0
+            observation.images.front:
+                mean:
+                    - 0.485
+                    - 0.456
+                    - 0.406
+                std:
+                    - 0.229
+                    - 0.224
+                    - 0.225
+            observation.images.wrist:
+                mean:
+                    - 0.485
+                    - 0.456
+                    - 0.406
+                std:
+                    - 0.229
+                    - 0.224
+                    - 0.225
+            observation.state:
+                max:
+                    - 0.5107022523880005
+                    - 0.5516204237937927
+                    - 0.5620884299278259
+                    - -1.3330878019332886
+                    - 0.32758936285972595
+                    - 3.119610548019409
+                    - 1.8364211320877075
+                    - 0.25358933210372925
+                    - 0.36316126585006714
+                    - 0.14765967428684235
+                    - 0.49947625398635864
+                    - 0.144814133644104
+                    - 0.2820609211921692
+                    - 0.7382049560546875
+                    - 255
+                    - 0.6012658476829529
+                    - 0.3005995750427246
+                    - 0.5004003643989563
+                min:
+                    - -0.6897139549255371
+                    - -1.1421763896942139
+                    - -0.5745007991790771
+                    - -2.97829008102417
+                    - -0.2710767090320587
+                    - 1.3246592283248901
+                    - -0.04057434946298599
+                    - -0.21261805295944214
+                    - -0.4548068344593048
+                    - -0.6540042757987976
+                    - -0.3644964098930359
+                    - -1.1057522296905518
+                    - -0.40768879652023315
+                    - -0.2220114767551422
+                    - 0
+                    - 0.19176171720027924
+                    - -0.3013063669204712
+                    - 0.00362197193317115
+        device: cuda
+        discount: 0.97
+        discrete_critic_network_kwargs:
+            activate_final: true
+            final_activation: null
+            hidden_dims:
+                - 256
+                - 256
+        freeze_vision_encoder: true
+        grad_clip_norm: 10
+        image_embedding_pooling_dim: 8
+        image_encoder_hidden_dim: 32
+        input_features:
+            observation.images.front:
+                shape:
+                    - 3
+                    - 84
+                    - 84
+                type: VISUAL
+            observation.images.wrist:
+                shape:
+                    - 3
+                    - 84
+                    - 84
+                type: VISUAL
+            observation.state:
+                shape:
+                    - 18
+                type: STATE
+        latent_dim: 64
+        license: null
+        n_obs_steps: 1
+        normalization_mapping:
+            ACTION: MIN_MAX
+            ENV: MIN_MAX
+            STATE: MIN_MAX
+            VISUAL: MEAN_STD
+        num_critics: 2
+        num_discrete_actions: 3
+        num_subsample_critics: null
+        offline_buffer_capacity: 1000
+        online_buffer_capacity: 5000
+        online_step_before_learning: 100
+        online_steps: 5000
+        output_features:
+            action:
+                shape:
+                    - 4
+                type: ACTION
+        policy_kwargs:
+            init_final: 0.05
+            std_max: 5
+            std_min: 1e-05
+            use_tanh_squash: true
+        policy_update_freq: 1
+        pretrained_path: null
+        private: null
+        push_to_hub: true
+        repo_id: Beyond1231/franka_sim_pick_lift_8
+        shared_encoder: true
+        state_encoder_hidden_dim: 256
+        storage_device: cuda
+        tags: null
+        target_entropy: null
+        temperature_init: 0.01
+        temperature_lr: 0.0003
+        type: sac
+        use_amp: true
+        use_backup_entropy: true
+        use_torch_compile: true
+        utd_ratio: 1
+        vision_encoder_name: helper2424/resnet10
+resume:
+    value: false
+save_checkpoint:
+    value: true
+save_freq:
+    value: 2000
+scheduler:
+    value: null
+seed:
+    value: 1000
+steps:
+    value: 10000
+use_policy_training_preset:
+    value: true
+wandb:
+    value:
+        disable_artifact: true
+        enable: true
+        entity: null
+        mode: null
+        notes: null
+        project: franka_sim
+        run_id: null

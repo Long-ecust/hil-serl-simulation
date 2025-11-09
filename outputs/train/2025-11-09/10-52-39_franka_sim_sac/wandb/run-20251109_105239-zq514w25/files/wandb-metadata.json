@@ -1,0 +1,41 @@
+{
+  "os":  "Linux-6.8.0-87-generic-x86_64-with-glibc2.35",
+  "python":  "CPython 3.10.12",
+  "startedAt":  "2025-11-09T02:52:39.815349Z",
+  "args":  [
+    "--config_path",
+    "train.json"
+  ],
+  "program":  "-m lerobot.rl.learner",
+  "git":  {
+    "remote":  "https://github.com/HuggingFace/gym-hil.git",
+    "commit":  "9244de53edde2b104faa8a10d0e665d3b226b485"
+  },
+  "root":  "outputs/train/2025-11-09/10-52-39_franka_sim_sac",
+  "host":  "kplnb049-Legion-Y7000P-IRX9",
+  "executable":  "/home/kplnb049/anaconda3/envs/gym_hil/bin/python",
+  "cpu_count":  16,
+  "cpu_count_logical":  24,
+  "gpu":  "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_count":  1,
+  "disk":  {
+    "/":  {
+      "total":  "596547035136",
+      "used":  "210689880064"
+    }
+  },
+  "memory":  {
+    "total":  "16529424384"
+  },
+  "gpu_nvidia":  [
+    {
+      "name":  "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "memoryTotal":  "8585740288",
+      "cudaCores":  3072,
+      "architecture":  "Ada",
+      "uuid":  "GPU-0896089f-da33-6162-49aa-d13c9901fe39"
+    }
+  ],
+  "cudaVersion":  "12.4",
+  "writerId":  "yss34fqbp3nhqzx9tbi2n6lbw3bk3nny"
+}
